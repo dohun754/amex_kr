@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum AppTab: String, CaseIterable, Identifiable, Hashable {
-    case today, hotels, map, history
+    case today, hotels, map, notices, history
 
     var id: String { rawValue }
 
@@ -10,6 +10,7 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
         case .today: "오늘"
         case .hotels: "호텔"
         case .map: "지도"
+        case .notices: "공지"
         case .history: "기록"
         }
     }
@@ -19,6 +20,7 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
         case .today: "checkmark.circle"
         case .hotels: "building.2"
         case .map: "map"
+        case .notices: "megaphone"
         case .history: "list.bullet"
         }
     }
@@ -67,6 +69,12 @@ private struct PhoneRoot: View {
             MapScreen(preset: $preset)
                 .tabItem { Label(AppTab.map.title, systemImage: AppTab.map.symbol) }
                 .tag(AppTab.map)
+
+            NavigationStack {
+                NoticesView()
+            }
+            .tabItem { Label(AppTab.notices.title, systemImage: AppTab.notices.symbol) }
+            .tag(AppTab.notices)
 
             NavigationStack {
                 HistoryView()
@@ -125,6 +133,8 @@ private struct WideRoot: View {
                     }
                 case .map:
                     MapScreen(preset: $preset)
+                case .notices:
+                    NavigationStack { NoticesView() }
                 case .history:
                     NavigationStack { HistoryView() }
                 }
